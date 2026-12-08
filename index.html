@@ -44,7 +44,7 @@
       gap: 1.25rem;
     }
     .icon-btn {
-      width: 92px;
+      width: 96px;
       background: transparent;
       border: 1px solid transparent;
       border-radius: 10px;
@@ -139,4 +139,213 @@
       border: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.06);
       color: var(--text);
-      font-size: 0.85
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .win-btn:hover { background: var(--accent); color: #070d19; border-color: var(--accent); }
+    .win-body {
+      padding: 1.5rem;
+      overflow-y: auto;
+      user-select: text;
+      line-height: 1.6;
+    }
+
+    /* Typography & Cards Inside Windows */
+    h1 { font-size: 1.55rem; margin-bottom: 0.2rem; }
+    .subtitle { color: var(--accent); font-weight: 600; font-size: 0.92rem; margin-bottom: 0.9rem; }
+    .bio { color: var(--muted); font-size: 0.94rem; }
+    .badges { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 1.1rem; }
+    .badge {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .stat-box {
+      background: var(--inner);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.8rem;
+      text-align: center;
+    }
+    .stat-num { font-size: 1.35rem; font-weight: 700; color: var(--accent); }
+    .stat-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; }
+    .proof-img {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+      margin-top: 0.75rem;
+    }
+    .card {
+      background: var(--inner);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+    }
+    .card h3 { font-size: 0.95rem; color: var(--accent); margin-bottom: 0.35rem; }
+    .card p, .card li { font-size: 0.86rem; color: var(--muted); }
+    .card ul { padding-left: 1.1rem; }
+    .cert-meta {
+      font-size: 0.78rem;
+      color: var(--text);
+      opacity: 0.8;
+      margin-bottom: 0.45rem;
+      font-weight: 500;
+    }
+    .resume-section { margin-bottom: 1.1rem; }
+    .resume-section h3 {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.3rem;
+      margin-bottom: 0.55rem;
+    }
+
+    /* Taskbar */
+    .taskbar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 46px;
+      background: rgba(7, 11, 22, 0.82);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 0 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 50;
+    }
+    .start-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.3rem 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+    .clock { font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+
+  <div class="desktop" onclick="closeAllOnBg(event)">
+    <!-- Desktop Icons -->
+    <button class="icon-btn" onclick="openWin('about')">
+      <div class="icon-box">👤</div>
+      <span class="icon-label">About_Me.txt</span>
+    </button>
+
+    <button class="icon-btn" onclick="openWin('resume')">
+      <div class="icon-box">📄</div>
+      <span class="icon-label">Resume.pdf</span>
+    </button>
+
+    <button class="icon-btn" onclick="openWin('certs')">
+      <div class="icon-box">🏆</div>
+      <span class="icon-label">Certifications.app</span>
+    </button>
+
+    <button class="icon-btn" onclick="openWin('typing')">
+      <div class="icon-box">⌨️</div>
+      <span class="icon-label">Typing_Test.png</span>
+    </button>
+
+    <button class="icon-btn" onclick="openWin('skills')">
+      <div class="icon-box">💻</div>
+      <span class="icon-label">Skills.exe</span>
+    </button>
+  </div>
+
+  <!-- Window 1: About Me -->
+  <div class="window active" id="win-about">
+    <div class="titlebar">
+      <div class="titlebar-left"><span>👤</span> About_Me.txt</div>
+      <div class="win-controls">
+        <button class="win-btn" onclick="closeWin('about')" title="Close">✕</button>
+      </div>
+    </div>
+    <div class="win-body">
+      <h1>Keziah Ann Tan Refuerzo</h1>
+      <div class="subtitle">BSIT Undergraduate • Our Lady of Fatima University</div>
+      <p class="bio">
+        Second-year IT student with practical skills in basic computer operations, hardware troubleshooting, and common office software. Eager to learn hands-on, follow instructions accurately, and support a team with day-to-day tasks.
+      </p>
+      <div class="badges">
+        <span class="badge">Basic Computer Skills</span>
+        <span class="badge">Microsoft Office / Google Workspace</span>
+        <span class="badge">Technical Troubleshooting</span>
+        <span class="badge">Web Development</span>
+        <span class="badge">Software Testing</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Window 2: Resume -->
+  <div class="window" id="win-resume">
+    <div class="titlebar">
+      <div class="titlebar-left"><span>📄</span> Resume.pdf — Keziah Refuerzo</div>
+      <div class="win-controls">
+        <button class="win-btn" onclick="closeWin('resume')" title="Close">✕</button>
+      </div>
+    </div>
+    <div class="win-body">
+      <div class="resume-section">
+        <h3>Education</h3>
+        <p><strong>Bachelor of Science in Information Technology</strong> (Jun 2025 – Present)</p>
+        <p style="color: var(--muted); font-size: 0.88rem;">Our Lady of Fatima University, Antipolo</p>
+      </div>
+
+      <div class="resume-section">
+        <h3>Profile</h3>
+        <p style="color: var(--muted); font-size: 0.9rem;">
+          Second-year IT student with practical skills in basic computer operations, hardware troubleshooting, and common office software. Eager to learn hands-on, follow instructions accurately, and support a team with day-to-day tasks.
+        </p>
+      </div>
+
+      <div class="resume-section">
+        <h3>Core Competencies</h3>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Technical & PC Support</h3>
+            <p>Windows OS operations, file management, software installation, and step-by-step device troubleshooting.</p>
+          </div>
+          <div class="card">
+            <h3>Digital Productivity</h3>
+            <p>Microsoft Office and Google Workspace tools for document preparation, presentations, and data organization.</p>
+          </div>
+          <div class="card">
+            <h3>Communication & Adaptability</h3>
+            <p>Good written English and Tagalog skills with careful attention to detail and fast workflow learning.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="resume-section" style="margin-bottom: 0;">
+        <h3>Languages & Interests</h3>
+        <p style="color: var(--muted); font-size: 0.88rem;">
+          <strong>Languages:</strong> Tagalog, English &nbsp;•&nbsp;
+          <strong>Interests:</strong> Exploring New Software
