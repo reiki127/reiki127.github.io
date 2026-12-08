@@ -7,9 +7,9 @@
   <style>
     :root {
       --bg: #070d19;
-      --window: rgba(10, 15, 28, 0.72);
-      --titlebar: rgba(7, 11, 22, 0.85);
-      --inner: rgba(7, 11, 22, 0.55);
+      --window: rgba(10, 15, 28, 0.78);
+      --titlebar: rgba(7, 11, 22, 0.9);
+      --inner: rgba(7, 11, 22, 0.58);
       --text: #f8fafc;
       --muted: #cbd5e1;
       --accent: #f87171;
@@ -35,16 +35,17 @@
     .desktop {
       position: relative;
       width: 100%;
-      height: calc(100vh - 46px);
+      height: calc(100vh - 48px);
       padding: 1.5rem;
       display: flex;
       flex-direction: column;
       flex-wrap: wrap;
       align-content: flex-start;
-      gap: 1.25rem;
+      gap: 1.1rem;
+      z-index: 1;
     }
     .icon-btn {
-      width: 96px;
+      width: 102px;
       background: transparent;
       border: 1px solid transparent;
       border-radius: 10px;
@@ -57,9 +58,11 @@
       gap: 0.45rem;
       text-align: center;
       transition: background 0.15s, border-color 0.15s;
+      position: relative;
+      z-index: 2;
     }
     .icon-btn:hover, .icon-btn:focus {
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.1);
       border-color: var(--border);
       outline: none;
     }
@@ -67,7 +70,7 @@
       width: 48px;
       height: 48px;
       border-radius: 12px;
-      background: rgba(10, 15, 28, 0.65);
+      background: rgba(10, 15, 28, 0.68);
       backdrop-filter: blur(8px);
       border: 1px solid var(--border);
       display: flex;
@@ -75,37 +78,38 @@
       justify-content: center;
       font-size: 1.45rem;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
     }
     .icon-label {
       font-size: 0.78rem;
       font-weight: 500;
       line-height: 1.25;
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
-      word-break: break-word;
+      pointer-events: none;
     }
 
     /* App Windows */
     .window {
-      position: absolute;
+      position: fixed;
       top: 6%;
       left: 50%;
       transform: translateX(-50%);
       width: min(680px, 92vw);
-      max-height: calc(100vh - 80px);
+      max-height: calc(100vh - 82px);
       background: var(--window);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border);
       border-radius: 12px;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.6);
       display: none;
       flex-direction: column;
       overflow: hidden;
-      z-index: 10;
+      z-index: 20;
     }
     .window.active {
       display: flex;
-      animation: popIn 0.16s ease-out;
+      animation: popIn 0.15s ease-out;
     }
     @keyframes popIn {
       from { opacity: 0; transform: translateX(-50%) scale(0.97); }
@@ -118,7 +122,6 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      cursor: grab;
     }
     .titlebar-left {
       display: flex;
@@ -128,13 +131,9 @@
       font-weight: 600;
       color: var(--muted);
     }
-    .win-controls {
-      display: flex;
-      gap: 0.45rem;
-    }
     .win-btn {
-      width: 26px;
-      height: 26px;
+      width: 28px;
+      height: 28px;
       border-radius: 6px;
       border: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.06);
@@ -169,27 +168,28 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 0.75rem;
-      margin-bottom: 1rem;
+      margin: 0.75rem 0 1rem;
     }
     .stat-box {
       background: var(--inner);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 0.8rem;
+      padding: 0.75rem;
       text-align: center;
     }
-    .stat-num { font-size: 1.35rem; font-weight: 700; color: var(--accent); }
+    .stat-num { font-size: 1.3rem; font-weight: 700; color: var(--accent); }
     .stat-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; }
     .proof-img {
       width: 100%;
       border-radius: 8px;
       border: 1px solid var(--border);
+      margin-bottom: 1rem;
     }
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 0.85rem;
-      margin-top: 0.75rem;
+      margin-top: 0.5rem;
     }
     .card {
       background: var(--inner);
@@ -207,16 +207,16 @@
       margin-bottom: 0.45rem;
       font-weight: 500;
     }
-    .resume-section { margin-bottom: 1.1rem; }
-    .resume-section h3 {
-      font-size: 0.9rem;
+    .section-heading {
+      font-size: 0.88rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--accent);
       border-bottom: 1px solid var(--border);
       padding-bottom: 0.3rem;
-      margin-bottom: 0.55rem;
+      margin-bottom: 0.65rem;
     }
+    .resume-section { margin-bottom: 1.1rem; }
 
     /* Taskbar */
     .taskbar {
@@ -224,69 +224,84 @@
       bottom: 0;
       left: 0;
       right: 0;
-      height: 46px;
-      background: rgba(7, 11, 22, 0.82);
+      height: 48px;
+      background: rgba(7, 11, 22, 0.88);
       backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
       padding: 0 1rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 0.5rem;
       z-index: 50;
+    }
+    .taskbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      overflow-x: auto;
     }
     .start-pill {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
-      background: rgba(255, 255, 255, 0.06);
+      gap: 0.45rem;
+      background: rgba(255, 255, 255, 0.07);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 0.3rem 0.75rem;
+      padding: 0.32rem 0.75rem;
       font-size: 0.82rem;
       font-weight: 600;
       color: var(--text);
+      white-space: nowrap;
+    }
+    .task-tab {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.3rem 0.65rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .task-tab.active-tab {
+      background: rgba(248, 113, 113, 0.16);
+      border-color: var(--accent);
+      color: var(--text);
     }
     .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
-    .clock { font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .clock { font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
   </style>
 </head>
 <body>
 
-  <div class="desktop" onclick="closeAllOnBg(event)">
-    <!-- Desktop Icons -->
-    <button class="icon-btn" onclick="openWin('about')">
+  <div class="desktop" id="desktop">
+    <button type="button" class="icon-btn" onclick="openWin(event, 'about')">
       <div class="icon-box">👤</div>
       <span class="icon-label">About_Me.txt</span>
     </button>
 
-    <button class="icon-btn" onclick="openWin('resume')">
+    <button type="button" class="icon-btn" onclick="openWin(event, 'resume')">
       <div class="icon-box">📄</div>
       <span class="icon-label">Resume.pdf</span>
     </button>
 
-    <button class="icon-btn" onclick="openWin('certs')">
+    <button type="button" class="icon-btn" onclick="openWin(event, 'certs')">
       <div class="icon-box">🏆</div>
-      <span class="icon-label">Certifications.app</span>
+      <span class="icon-label">Certifications</span>
     </button>
 
-    <button class="icon-btn" onclick="openWin('typing')">
-      <div class="icon-box">⌨️</div>
-      <span class="icon-label">Typing_Test.png</span>
-    </button>
-
-    <button class="icon-btn" onclick="openWin('skills')">
+    <button type="button" class="icon-btn" onclick="openWin(event, 'skills')">
       <div class="icon-box">💻</div>
       <span class="icon-label">Skills.exe</span>
     </button>
   </div>
 
   <!-- Window 1: About Me -->
-  <div class="window active" id="win-about">
+  <div class="window active" id="win-about" onclick="event.stopPropagation()">
     <div class="titlebar">
       <div class="titlebar-left"><span>👤</span> About_Me.txt</div>
-      <div class="win-controls">
-        <button class="win-btn" onclick="closeWin('about')" title="Close">✕</button>
-      </div>
+      <button type="button" class="win-btn" onclick="closeWin(event, 'about')" title="Close">✕</button>
     </div>
     <div class="win-body">
       <h1>Keziah Ann Tan Refuerzo</h1>
@@ -305,29 +320,27 @@
   </div>
 
   <!-- Window 2: Resume -->
-  <div class="window" id="win-resume">
+  <div class="window" id="win-resume" onclick="event.stopPropagation()">
     <div class="titlebar">
       <div class="titlebar-left"><span>📄</span> Resume.pdf — Keziah Refuerzo</div>
-      <div class="win-controls">
-        <button class="win-btn" onclick="closeWin('resume')" title="Close">✕</button>
-      </div>
+      <button type="button" class="win-btn" onclick="closeWin(event, 'resume')" title="Close">✕</button>
     </div>
     <div class="win-body">
       <div class="resume-section">
-        <h3>Education</h3>
+        <h3 class="section-heading">Education</h3>
         <p><strong>Bachelor of Science in Information Technology</strong> (Jun 2025 – Present)</p>
         <p style="color: var(--muted); font-size: 0.88rem;">Our Lady of Fatima University, Antipolo</p>
       </div>
 
       <div class="resume-section">
-        <h3>Profile</h3>
+        <h3 class="section-heading">Profile</h3>
         <p style="color: var(--muted); font-size: 0.9rem;">
           Second-year IT student with practical skills in basic computer operations, hardware troubleshooting, and common office software. Eager to learn hands-on, follow instructions accurately, and support a team with day-to-day tasks.
         </p>
       </div>
 
       <div class="resume-section">
-        <h3>Core Competencies</h3>
+        <h3 class="section-heading">Core Competencies</h3>
         <div class="grid-2">
           <div class="card">
             <h3>Technical & PC Support</h3>
@@ -345,7 +358,59 @@
       </div>
 
       <div class="resume-section" style="margin-bottom: 0;">
-        <h3>Languages & Interests</h3>
+        <h3 class="section-heading">Languages & Interests</h3>
         <p style="color: var(--muted); font-size: 0.88rem;">
           <strong>Languages:</strong> Tagalog, English &nbsp;•&nbsp;
-          <strong>Interests:</strong> Exploring New Software
+          <strong>Interests:</strong> Exploring New Software & Tech, Gaming
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Window 3: Certifications -->
+  <div class="window" id="win-certs" onclick="event.stopPropagation()">
+    <div class="titlebar">
+      <div class="titlebar-left"><span>🏆</span> Certifications — Cisco Networking Academy</div>
+      <button type="button" class="win-btn" onclick="closeWin(event, 'certs')" title="Close">✕</button>
+    </div>
+    <div class="win-body">
+      <div class="grid-2" style="margin-top: 0;">
+        <div class="card">
+          <h3>Cisco Certificate Title #1</h3>
+          <div class="cert-meta">Cisco Networking Academy • 2025/2026</div>
+          <p>Completed coursework and practical assessments covering core IT and networking fundamentals.</p>
+        </div>
+        <div class="card">
+          <h3>Cisco Certificate Title #2</h3>
+          <div class="cert-meta">Cisco Networking Academy • 2025/2026</div>
+          <p>Verified completion in foundational cybersecurity, hardware, or software concepts.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Window 4: Skills (with Typing Proof included) -->
+  <div class="window" id="win-skills" onclick="event.stopPropagation()">
+    <div class="titlebar">
+      <div class="titlebar-left"><span>💻</span> Skills.exe</div>
+      <button type="button" class="win-btn" onclick="closeWin(event, 'skills')" title="Close">✕</button>
+    </div>
+    <div class="win-body">
+      <h3 class="section-heading">Technical & Office Skills</h3>
+      <div class="grid-2" style="margin-bottom: 1.25rem;">
+        <div class="card">
+          <h3>Technical Skills</h3>
+          <ul>
+            <li>Basic Computer Skills</li>
+            <li>Technical & Hardware Troubleshooting</li>
+            <li>Web Development (HTML/CSS)</li>
+            <li>Software Testing & Java Fundamentals</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Office & Productivity</h3>
+          <ul>
+            <li>Microsoft Office Suite</li>
+            <li>Google Workspace (Docs, Sheets, Drive)</li>
+            <li>Accurate Documentation & File Organization</li>
+            <li>Bilingual Communication (English
