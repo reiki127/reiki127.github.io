@@ -6,7 +6,6 @@
   <title>Keziah Ann Tan Refuerzo | Desktop</title>
   <style>
     :root {
-      --bg: #070d19;
       --window: rgba(10, 15, 28, 0.78);
       --titlebar: rgba(7, 11, 22, 0.9);
       --inner: rgba(7, 11, 22, 0.58);
@@ -18,97 +17,207 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg);
-      background-image:
-        linear-gradient(rgba(7, 13, 25, 0.25), rgba(7, 13, 25, 0.35)),
-        url("https://i.giphy.com/media/IVWrXDIfjLT77Ly6Kp/giphy.gif");
-      background-size: cover;
-      background-position: center;
-      background-attachment: fixed;
+      background: #070d19 linear-gradient(rgba(7,13,25,.25), rgba(7,13,25,.35)), url("https://i.giphy.com/media/IVWrXDIfjLT77Ly6Kp/giphy.gif") center/cover fixed;
       color: var(--text);
       height: 100vh;
       overflow: hidden;
     }
-
-    /* Desktop Icon Column (Always clickable on the left) */
     .desktop-icons {
-      position: fixed;
-      top: 1.5rem;
-      left: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      z-index: 40;
+      position: fixed; top: 1.5rem; left: 1.5rem;
+      display: flex; flex-direction: column; gap: 1rem; z-index: 40;
     }
     .icon-btn {
-      width: 96px;
-      background: transparent;
-      border: 1px solid transparent;
-      border-radius: 10px;
-      padding: 0.6rem 0.4rem;
-      color: var(--text);
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.4rem;
-      text-align: center;
-      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+      width: 96px; background: transparent; border: 1px solid transparent; border-radius: 10px;
+      padding: 0.6rem 0.4rem; color: var(--text); cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 0.4rem; text-align: center;
     }
-    .icon-btn:hover {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: var(--border);
-    }
-    .icon-btn:active {
-      transform: scale(0.96);
-    }
+    .icon-btn:hover { background: rgba(255,255,255,0.12); border-color: var(--border); }
     .icon-box {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      background: rgba(10, 15, 28, 0.72);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.45rem;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      width: 48px; height: 48px; border-radius: 12px;
+      background: rgba(10,15,28,0.72); backdrop-filter: blur(8px); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; font-size: 1.45rem;
     }
-    .icon-label {
-      font-size: 0.78rem;
-      font-weight: 500;
-      line-height: 1.25;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
-    }
-
-    /* App Windows */
+    .icon-label { font-size: 0.78rem; font-weight: 500; text-shadow: 0 1px 4px rgba(0,0,0,0.95); }
     .window {
-      position: fixed;
-      top: 6%;
-      left: 53%;
-      transform: translateX(-50%);
-      width: min(660px, calc(100vw - 150px));
-      max-height: calc(100vh - 84px);
-      background: var(--window);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.6);
-      display: none;
-      flex-direction: column;
-      overflow: hidden;
-      z-index: 20;
+      position: fixed; top: 6%; left: 53%; transform: translateX(-50%);
+      width: min(660px, calc(100vw - 150px)); max-height: calc(100vh - 84px);
+      background: var(--window); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 18px 45px rgba(0,0,0,0.6);
+      display: none; flex-direction: column; overflow: hidden; z-index: 20;
     }
-    .window.active {
-      display: flex;
-      animation: popIn 0.15s ease-out;
-    }
-    @keyframes popIn {
-      from { opacity: 0; transform: translateX(-50%) scale(0.97); }
-      to { opacity: 1; transform: translateX(-50%) scale(1); }
-    }
+    .window.active { display: flex; }
     @media (max-width: 640px) {
-      .desktop-icons {
-        flex-direction: row
+      .desktop-icons { flex-direction: row; top: 0.75rem; left: 0.75rem; right: 0.75rem; justify-content: center; gap: 0.4rem; }
+      .icon-btn { width: 76px; padding: 0.4rem 0.2rem; }
+      .window { top: 105px; left: 50%; width: 94vw; max-height: calc(100vh - 165px); }
+    }
+    .titlebar {
+      background: var(--titlebar); border-bottom: 1px solid var(--border);
+      padding: 0.65rem 1rem; display: flex; align-items: center; justify-content: space-between;
+    }
+    .titlebar-left { display: flex; align-items: center; gap: 0.55rem; font-size: 0.86rem; font-weight: 600; color: var(--muted); }
+    .win-btn {
+      width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--border);
+      background: rgba(255,255,255,0.06); color: var(--text); cursor: pointer;
+    }
+    .win-btn:hover { background: var(--accent); color: #070d19; border-color: var(--accent); }
+    .win-body { padding: 1.5rem; overflow-y: auto; line-height: 1.6; }
+    h1 { font-size: 1.55rem; margin-bottom: 0.2rem; }
+    .subtitle { color: var(--accent); font-weight: 600; font-size: 0.92rem; margin-bottom: 0.9rem; }
+    .bio { color: var(--muted); font-size: 0.94rem; }
+    .badges { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 1.1rem; }
+    .badge { background: rgba(255,255,255,0.05); border: 1px solid var(--border); padding: 0.28rem 0.7rem; border-radius: 999px; font-size: 0.8rem; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin: 0.75rem 0 1rem; }
+    .stat-box { background: var(--inner); border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem; text-align: center; }
+    .stat-num { font-size: 1.3rem; font-weight: 700; color: var(--accent); }
+    .stat-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; }
+    .proof-img { width: 100%; border-radius: 8px; border: 1px solid var(--border); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem; margin-top: 0.5rem; }
+    .card { background: var(--inner); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; }
+    .card h3 { font-size: 0.95rem; color: var(--accent); margin-bottom: 0.3rem; }
+    .card p, .card li { font-size: 0.86rem; color: var(--muted); }
+    .card ul { padding-left: 1.1rem; }
+    .cert-meta { font-size: 0.78rem; color: var(--text); opacity: 0.85; margin-bottom: 0.4rem; font-weight: 500; }
+    .section-heading { font-size: 0.88rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; margin-bottom: 0.65rem; }
+    .resume-section { margin-bottom: 1.1rem; }
+    .taskbar {
+      position: fixed; bottom: 0; left: 0; right: 0; height: 48px;
+      background: rgba(7,11,22,0.88); backdrop-filter: blur(12px); border-top: 1px solid var(--border);
+      padding: 0 1rem; display: flex; align-items: center; justify-content: space-between; z-index: 50;
+    }
+    .taskbar-left { display: flex; align-items: center; gap: 0.45rem; overflow-x: auto; }
+    .start-pill { display: flex; align-items: center; gap: 0.45rem; background: rgba(255,255,255,0.07); border: 1px solid var(--border); border-radius: 8px; padding: 0.32rem 0.75rem; font-size: 0.82rem; font-weight: 600; }
+    .task-tab { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 8px; padding: 0.3rem 0.65rem; font-size: 0.78rem; color: var(--muted); cursor: pointer; }
+    .task-tab.active-tab { background: rgba(248,113,113,0.16); border-color: var(--accent); color: var(--text); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+    .clock { font-size: 0.8rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+  <div class="desktop-icons">
+    <button type="button" class="icon-btn" data-win="about"><div class="icon-box">👤</div><span class="icon-label">About_Me.txt</span></button>
+    <button type="button" class="icon-btn" data-win="resume"><div class="icon-box">📄</div><span class="icon-label">Resume.pdf</span></button>
+    <button type="button" class="icon-btn" data-win="certs"><div class="icon-box">🏆</div><span class="icon-label">Certifications</span></button>
+    <button type="button" class="icon-btn" data-win="skills"><div class="icon-box">💻</div><span class="icon-label">Skills.exe</span></button>
+  </div>
+
+  <div class="window active" id="win-about">
+    <div class="titlebar">
+      <div class="titlebar-left"><span>👤</span> About_Me.txt</div>
+      <button type="button" class="win-btn" data-close="about">✕</button>
+    </div>
+    <div class="win-body">
+      <h1>Keziah Ann Tan Refuerzo</h1>
+      <div class="subtitle">BSIT Undergraduate • Our Lady of Fatima University</div>
+      <p class="bio">Second-year IT student with practical skills in basic computer operations, hardware troubleshooting, and common office software. Eager to learn hands-on, follow instructions accurately, and support a team with day-to-day tasks.</p>
+      <div class="badges">
+        <span class="badge">Basic Computer Skills</span>
+        <span class="badge">Microsoft Office / Google Workspace</span>
+        <span class="badge">Technical Troubleshooting</span>
+        <span class="badge">Web Development</span>
+        <span class="badge">Software Testing</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="window" id="win-resume">
+    <div class="titlebar">
+      <div class="titlebar-left"><span>📄</span> Resume.pdf — Keziah Refuerzo</div>
+      <button type="button" class="win-btn" data-close="resume">✕</button>
+    </div>
+    <div class="win-body">
+      <div class="resume-section">
+        <h3 class="section-heading">Education</h3>
+        <p><strong>Bachelor of Science in Information Technology</strong> (Jun 2025 – Present)</p>
+        <p style="color:var(--muted);font-size:0.88rem;">Our Lady of Fatima University, Antipolo</p>
+      </div>
+      <div class="resume-section">
+        <h3 class="section-heading">Profile</h3>
+        <p style="color:var(--muted);font-size:0.9rem;">Second-year IT student with practical skills in basic computer operations, hardware troubleshooting, and common office software. Eager to learn hands-on, follow instructions accurately, and support a team with day-to-day tasks.</p>
+      </div>
+      <div class="resume-section">
+        <h3 class="section-heading">Core Competencies</h3>
+        <div class="grid-2">
+          <div class="card"><h3>Technical & PC Support</h3><p>Windows OS operations, file management, software installation, and step-by-step device troubleshooting.</p></div>
+          <div class="card"><h3>Digital Productivity</h3><p>Microsoft Office and Google Workspace tools for document preparation, presentations, and data organization.</p></div>
+          <div class="card"><h3>Communication & Adaptability</h3><p>Good written English and Tagalog skills with careful attention to detail and fast workflow learning.</p></div>
+        </div>
+      </div>
+      <div class="resume-section" style="margin-bottom:0;">
+        <h3 class="section-heading">Languages & Interests</h3>
+        <p style="color:var(--muted);font-size:0.88rem;"><strong>Languages:</strong> Tagalog, English • <strong>Interests:</strong> Exploring New Software & Tech, Gaming</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="window" id="win-certs">
+    <div class="titlebar">
+      <div class="titlebar-left"><span>🏆</span> Certifications — Cisco Networking Academy</div>
+      <button type="button" class="win-btn" data-close="certs">✕</button>
+    </div>
+    <div class="win-body">
+      <h3 class="section-heading">Cisco Networking Academy Certificates</h3>
+      <div class="grid-2">
+        <div class="card"><h3>CSS Essentials</h3><div class="cert-meta">Issued 29 Mar 2026 • JS Institute / Cisco NetAcad</div><p>Responsive web layout, styling rules, selectors, and modern CSS presentation techniques.</p></div>
+        <div class="card"><h3>HTML Essentials</h3><div class="cert-meta">Issued 15 Feb 2026 • JS Institute / Cisco NetAcad</div><p>Semantic webpage structure, forms, media elements, and accessible HTML5 fundamentals.</p></div>
+        <div class="card"><h3>Operating Systems Basics</h3><div class="cert-meta">Issued 23 Sep 2025 • Cisco Networking Academy</div><p>Core OS concepts, file systems, device configuration, and system security fundamentals.</p></div>
+        <div class="card"><h3>Computer Hardware Basics</h3><div class="cert-meta">Issued 06 Sep 2025 • Cisco Networking Academy</div><p>PC components, peripherals, hardware assembly, and step-by-step fault troubleshooting.</p></div>
+        <div class="card"><h3>Using Computer and Mobile Devices</h3><div class="cert-meta">Issued 05 Sep 2025 • Cisco Networking Academy</div><p>Everyday computing workflows, mobile device management, connectivity, and digital safety.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="window" id="win-skills">
+    <div class="titlebar">
+      <div class="titlebar-left"><span>💻</span> Skills.exe</div>
+      <button type="button" class="win-btn" data-close="skills">✕</button>
+    </div>
+    <div class="win-body">
+      <h3 class="section-heading">Technical & Office Skills</h3>
+      <div class="grid-2" style="margin-bottom:1.25rem;">
+        <div class="card"><h3>Technical Skills</h3><ul><li>Basic Computer Skills</li><li>Technical & Hardware Troubleshooting</li><li>Web Development (HTML/CSS)</li><li>Software Testing & Java Fundamentals</li></ul></div>
+        <div class="card"><h3>Office & Productivity</h3><ul><li>Microsoft Office Suite</li><li>Google Workspace (Docs, Sheets, Drive)</li><li>Accurate Documentation & File Organization</li><li>Bilingual Communication (English & Tagalog)</li></ul></div>
+      </div>
+      <h3 class="section-heading">Verified Typing Speed & Accuracy</h3>
+      <div class="stats">
+        <div class="stat-box"><div class="stat-num">44 WPM</div><div class="stat-label">Net Speed (60s)</div></div>
+        <div class="stat-box"><div class="stat-num">100%</div><div class="stat-label">Accuracy</div></div>
+        <div class="stat-box"><div class="stat-num">220</div><div class="stat-label">Characters</div></div>
+      </div>
+      <img src="image.png" alt="Monkeytype 44 WPM 100% Accuracy Proof" class="proof-img" />
+    </div>
+  </div>
+
+  <div class="taskbar">
+    <div class="taskbar-left">
+      <div class="start-pill"><span class="dot"></span><span>KeziahOS</span></div>
+      <button type="button" class="task-tab active-tab" data-win="about" id="tab-about">About_Me.txt</button>
+      <button type="button" class="task-tab" data-win="resume" id="tab-resume">Resume.pdf</button>
+      <button type="button" class="task-tab" data-win="certs" id="tab-certs">Certifications</button>
+      <button type="button" class="task-tab" data-win="skills" id="tab-skills">Skills.exe</button>
+    </div>
+    <div class="clock" id="clock"></div>
+  </div>
+
+  <script>
+    function showWindow(id) {
+      document.querySelectorAll('.window').forEach(w => w.classList.remove('active'));
+      document.querySelectorAll('.task-tab').forEach(t => t.classList.remove('active-tab'));
+      document.getElementById('win-' + id)?.classList.add('active');
+      document.getElementById('tab-' + id)?.classList.add('active-tab');
+    }
+    function hideWindow(id) {
+      document.getElementById('win-' + id)?.classList.remove('active');
+      document.getElementById('tab-' + id)?.classList.remove('active-tab');
+    }
+    document.querySelectorAll('[data-win]').forEach(b => b.addEventListener('click', () => showWindow(b.dataset.win)));
+    document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => hideWindow(b.dataset.close)));
+    function updateClock() {
+      document.getElementById('clock').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
