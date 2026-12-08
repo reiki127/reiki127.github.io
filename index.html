@@ -39,8 +39,8 @@
     }
     .icon-label { font-size: 0.78rem; font-weight: 500; text-shadow: 0 1px 4px rgba(0,0,0,0.95); }
     .window {
-      position: fixed; top: 6%; left: 53%; transform: translateX(-50%);
-      width: min(660px, calc(100vw - 150px)); max-height: calc(100vh - 84px);
+      position: fixed; top: 5%; left: 53%; transform: translateX(-50%);
+      width: min(700px, calc(100vw - 150px)); max-height: calc(100vh - 80px);
       background: var(--window); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 18px 45px rgba(0,0,0,0.6);
       display: none; flex-direction: column; overflow: hidden; z-index: 20;
@@ -72,14 +72,30 @@
     .stat-num { font-size: 1.3rem; font-weight: 700; color: var(--accent); }
     .stat-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; }
     .proof-img { width: 100%; border-radius: 8px; border: 1px solid var(--border); }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem; margin-top: 0.5rem; }
+    .cert-img {
+      width: 100%; border-radius: 6px; border: 1px solid var(--border);
+      margin-top: 0.6rem; cursor: zoom-in; transition: transform 0.15s;
+    }
+    .cert-img:hover { transform: scale(1.02); border-color: var(--accent); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.9rem; margin-top: 0.5rem; }
     .card { background: var(--inner); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; }
-    .card h3 { font-size: 0.95rem; color: var(--accent); margin-bottom: 0.3rem; }
-    .card p, .card li { font-size: 0.86rem; color: var(--muted); }
+    .card h3 { font-size: 0.95rem; color: var(--accent); margin-bottom: 0.25rem; }
+    .card p, .card li { font-size: 0.85rem; color: var(--muted); }
     .card ul { padding-left: 1.1rem; }
-    .cert-meta { font-size: 0.78rem; color: var(--text); opacity: 0.85; margin-bottom: 0.4rem; font-weight: 500; }
+    .cert-meta { font-size: 0.76rem; color: var(--text); opacity: 0.85; margin-bottom: 0.35rem; font-weight: 500; }
     .section-heading { font-size: 0.88rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; margin-bottom: 0.65rem; }
     .resume-section { margin-bottom: 1.1rem; }
+
+    /* Fullscreen Lightbox for Certificate Preview */
+    .lightbox {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85);
+      display: none; align-items: center; justify-content: center;
+      padding: 1.5rem; z-index: 100; cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 92vw; max-height: 88vh; border-radius: 10px; border: 1px solid var(--border); box-shadow: 0 20px 50px rgba(0,0,0,0.8); }
+
+    /* Taskbar */
     .taskbar {
       position: fixed; bottom: 0; left: 0; right: 0; height: 48px;
       background: rgba(7,11,22,0.88); backdrop-filter: blur(12px); border-top: 1px solid var(--border);
@@ -102,6 +118,7 @@
     <button type="button" class="icon-btn" data-win="skills"><div class="icon-box">💻</div><span class="icon-label">Skills.exe</span></button>
   </div>
 
+  <!-- Window 1: About Me -->
   <div class="window active" id="win-about">
     <div class="titlebar">
       <div class="titlebar-left"><span>👤</span> About_Me.txt</div>
@@ -121,6 +138,7 @@
     </div>
   </div>
 
+  <!-- Window 2: Resume -->
   <div class="window" id="win-resume">
     <div class="titlebar">
       <div class="titlebar-left"><span>📄</span> Resume.pdf — Keziah Refuerzo</div>
@@ -151,23 +169,45 @@
     </div>
   </div>
 
+  <!-- Window 3: Certifications with Your Exact Filenames -->
   <div class="window" id="win-certs">
     <div class="titlebar">
       <div class="titlebar-left"><span>🏆</span> Certifications — Cisco Networking Academy</div>
       <button type="button" class="win-btn" data-close="certs">✕</button>
     </div>
     <div class="win-body">
-      <h3 class="section-heading">Cisco Networking Academy Certificates</h3>
+      <h3 class="section-heading">Cisco Networking Academy Certificates (Click to Enlarge)</h3>
       <div class="grid-2">
-        <div class="card"><h3>CSS Essentials</h3><div class="cert-meta">Issued 29 Mar 2026 • JS Institute / Cisco NetAcad</div><p>Responsive web layout, styling rules, selectors, and modern CSS presentation techniques.</p></div>
-        <div class="card"><h3>HTML Essentials</h3><div class="cert-meta">Issued 15 Feb 2026 • JS Institute / Cisco NetAcad</div><p>Semantic webpage structure, forms, media elements, and accessible HTML5 fundamentals.</p></div>
-        <div class="card"><h3>Operating Systems Basics</h3><div class="cert-meta">Issued 23 Sep 2025 • Cisco Networking Academy</div><p>Core OS concepts, file systems, device configuration, and system security fundamentals.</p></div>
-        <div class="card"><h3>Computer Hardware Basics</h3><div class="cert-meta">Issued 06 Sep 2025 • Cisco Networking Academy</div><p>PC components, peripherals, hardware assembly, and step-by-step fault troubleshooting.</p></div>
-        <div class="card"><h3>Using Computer and Mobile Devices</h3><div class="cert-meta">Issued 05 Sep 2025 • Cisco Networking Academy</div><p>Everyday computing workflows, mobile device management, connectivity, and digital safety.</p></div>
+        <div class="card">
+          <h3>CSS Essentials</h3>
+          <div class="cert-meta">Issued 29 Mar 2026 • Cisco NetAcad</div>
+          <img src="CSS_Essentials_certificate_ktrefuerzo2584ant-student-fatima-edu-ph_6124ca85-4e82-49b9-b971-37a939eb77c6.png" alt="CSS Essentials Certificate" class="cert-img" />
+        </div>
+        <div class="card">
+          <h3>HTML Essentials</h3>
+          <div class="cert-meta">Issued 15 Feb 2026 • Cisco NetAcad</div>
+          <img src="HTML_Essentials_certificate_ktrefuerzo2584ant-student-fatima-edu-ph_e50f228a-0086-40b8-8665-e6a676732811.png" alt="HTML Essentials Certificate" class="cert-img" />
+        </div>
+        <div class="card">
+          <h3>Operating Systems Basics</h3>
+          <div class="cert-meta">Issued 23 Sep 2025 • Cisco NetAcad</div>
+          <img src="Operating_Systems_Basics_certificate_ktrefuerzo2584ant-student-fatima-edu-ph_80baf4ed-a7a0-449f-b48b-7c547fe386c2.png" alt="Operating Systems Basics Certificate" class="cert-img" />
+        </div>
+        <div class="card">
+          <h3>Computer Hardware Basics</h3>
+          <div class="cert-meta">Issued 06 Sep 2025 • Cisco NetAcad</div>
+          <img src="Computer_Hardware_Basics_certificate_ktrefuerzo2584ant-student-fatima-edu-ph_d95d9c59-0e25-4ce0-9f70-5c58a3becb0d.png" alt="Computer Hardware Basics Certificate" class="cert-img" />
+        </div>
+        <div class="card">
+          <h3>Using Computer and Mobile Devices</h3>
+          <div class="cert-meta">Issued 05 Sep 2025 • Cisco NetAcad</div>
+          <img src="Using_Computer_and_Mobile_Devices_certificate_ktrefuerzo2584ant-student-fatima-edu-ph_6eaad53b-4834-4477-a556-711d413521c1.png" alt="Using Computer and Mobile Devices Certificate" class="cert-img" />
+        </div>
       </div>
     </div>
   </div>
 
+  <!-- Window 4: Skills -->
   <div class="window" id="win-skills">
     <div class="titlebar">
       <div class="titlebar-left"><span>💻</span> Skills.exe</div>
@@ -189,6 +229,12 @@
     </div>
   </div>
 
+  <!-- Fullscreen Certificate Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightbox-img" src="" alt="Enlarged Certificate" />
+  </div>
+
+  <!-- Taskbar -->
   <div class="taskbar">
     <div class="taskbar-left">
       <div class="start-pill"><span class="dot"></span><span>KeziahOS</span></div>
@@ -213,6 +259,12 @@
     }
     document.querySelectorAll('[data-win]').forEach(b => b.addEventListener('click', () => showWindow(b.dataset.win)));
     document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => hideWindow(b.dataset.close)));
+    document.querySelectorAll('.cert-img').forEach(img => {
+      img.addEventListener('click', () => {
+        document.getElementById('lightbox-img').src = img.src;
+        document.getElementById('lightbox').classList.add('open');
+      });
+    });
     function updateClock() {
       document.getElementById('clock').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     }
