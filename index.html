@@ -72,11 +72,11 @@
     .stat-num { font-size: 1.3rem; font-weight: 700; color: var(--accent); }
     .stat-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; }
     .proof-img { width: 100%; border-radius: 8px; border: 1px solid var(--border); }
-    .cert-img {
+    .zoom-img {
       width: 100%; border-radius: 6px; border: 1px solid var(--border);
-      margin-top: 0.6rem; cursor: zoom-in; transition: transform 0.15s;
+      margin-top: 0.5rem; cursor: zoom-in; transition: transform 0.15s;
     }
-    .cert-img:hover { transform: scale(1.02); border-color: var(--accent); }
+    .zoom-img:hover { transform: scale(1.01); border-color: var(--accent); }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.9rem; margin-top: 0.5rem; }
     .card { background: var(--inner); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; }
     .card h3 { font-size: 0.95rem; color: var(--accent); margin-bottom: 0.25rem; }
@@ -84,7 +84,6 @@
     .card ul { padding-left: 1.1rem; }
     .cert-meta { font-size: 0.76rem; color: var(--text); opacity: 0.85; margin-bottom: 0.35rem; font-weight: 500; }
     .section-heading { font-size: 0.88rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; margin-bottom: 0.65rem; }
-    .resume-section { margin-bottom: 1.1rem; }
 
     /* Fullscreen Lightbox */
     .lightbox {
@@ -93,7 +92,7 @@
       padding: 1.5rem; z-index: 100; cursor: zoom-out;
     }
     .lightbox.open { display: flex; }
-    .lightbox img { max-width: 92vw; max-height: 88vh; border-radius: 10px; border: 1px solid var(--border); box-shadow: 0 20px 50px rgba(0,0,0,0.8); }
+    .lightbox img { max-width: 92vw; max-height: 90vh; border-radius: 10px; border: 1px solid var(--border); box-shadow: 0 20px 50px rgba(0,0,0,0.8); }
 
     /* Taskbar */
     .taskbar {
@@ -113,7 +112,7 @@
 
   <div class="desktop-icons">
     <button type="button" class="icon-btn" data-win="about"><div class="icon-box">👤</div><span class="icon-label">About_Me.txt</span></button>
-    <button type="button" class="icon-btn" data-win="resume"><div class="icon-box">📄</div><span class="icon-label">Resume.pdf</span></button>
+    <button type="button" class="icon-btn" data-win="resume"><div class="icon-box">📄</div><span class="icon-label">Resume.png</span></button>
     <button type="button" class="icon-btn" data-win="certs"><div class="icon-box">🏆</div><span class="icon-label">Certifications</span></button>
     <button type="button" class="icon-btn" data-win="skills"><div class="icon-box">💻</div><span class="icon-label">Skills.exe</span></button>
   </div>
@@ -138,34 +137,15 @@
     </div>
   </div>
 
-  <!-- Window 2: Resume -->
+  <!-- Window 2: Resume Image -->
   <div class="window" id="win-resume">
     <div class="titlebar">
-      <div class="titlebar-left"><span>📄</span> Resume.pdf — Keziah Refuerzo</div>
+      <div class="titlebar-left"><span>📄</span> Resume.png — Keziah Refuerzo</div>
       <button type="button" class="win-btn" data-close="resume">✕</button>
     </div>
     <div class="win-body">
-      <div class="resume-section">
-        <h3 class="section-heading">Education</h3>
-        <p><strong>Bachelor of Science in Information Technology</strong> (Jun 2025 – Present)</p>
-        <p style="color:var(--muted);font-size:0.88rem;">Our Lady of Fatima University, Antipolo</p>
-      </div>
-      <div class="resume-section">
-        <h3 class="section-heading">Profile</h3>
-        <p style="color:var(--muted);font-size:0.9rem;">Second-year IT student with practical skills in basic computer operations, hardware troubleshooting, and common office software. Eager to learn hands-on, follow instructions accurately, and support a team with day-to-day tasks.</p>
-      </div>
-      <div class="resume-section">
-        <h3 class="section-heading">Core Competencies</h3>
-        <div class="grid-2">
-          <div class="card"><h3>Technical & PC Support</h3><p>Windows OS operations, file management, software installation, and step-by-step device troubleshooting.</p></div>
-          <div class="card"><h3>Digital Productivity</h3><p>Microsoft Office and Google Workspace tools for document preparation, presentations, and data organization.</p></div>
-          <div class="card"><h3>Communication & Adaptability</h3><p>Good written English and Tagalog skills with careful attention to detail and fast workflow learning.</p></div>
-        </div>
-      </div>
-      <div class="resume-section" style="margin-bottom:0;">
-        <h3 class="section-heading">Languages & Interests</h3>
-        <p style="color:var(--muted);font-size:0.88rem;"><strong>Languages:</strong> Tagalog, English • <strong>Interests:</strong> Exploring New Software & Tech, Gaming</p>
-      </div>
+      <h3 class="section-heading">Resume (Click to Enlarge)</h3>
+      <img src="images/Keziah_Refuerzo_Resume.png" alt="Keziah Ann Tan Refuerzo Resume" class="zoom-img" />
     </div>
   </div>
 
@@ -181,27 +161,27 @@
         <div class="card">
           <h3>CSS Essentials</h3>
           <div class="cert-meta">Issued 29 Mar 2026 • Cisco NetAcad</div>
-          <img src="images/CSS_Essentials_certificate_ktrefuerzo2584ant-student-fatima-edu-ph_6124ca85-4e82-49b9-b971-37a939eb77c6.png" alt="CSS Essentials Certificate" class="cert-img" />
+          <img src="images/CSS_Essentials_certificate_ktrefuerzo2584ant-student-fatima-edu-ph_6124ca85-4e82-49b9-b971-37a939eb77c6.png" alt="CSS Essentials Certificate" class="zoom-img" />
         </div>
         <div class="card">
           <h3>HTML Essentials</h3>
           <div class="cert-meta">Issued 15 Feb 2026 • Cisco NetAcad</div>
-          <img src="images/HTML_Essentials_certificate_ktrefuerzo2584ant-student-fatima-edu-ph_e50f228a-0086-40b8-8665-e6a676732811.png" alt="HTML Essentials Certificate" class="cert-img" />
+          <img src="images/HTML_Essentials_certificate_ktrefuerzo2584ant-student-fatima-edu-ph_e50f228a-0086-40b8-8665-e6a676732811.png" alt="HTML Essentials Certificate" class="zoom-img" />
         </div>
         <div class="card">
           <h3>Operating Systems Basics</h3>
           <div class="cert-meta">Issued 23 Sep 2025 • Cisco NetAcad</div>
-          <img src="images/Operating_Systems_Basics_certificate_ktrefuerzo2584ant-student-fatima-edu-ph_80baf4ed-a7a0-449f-b48b-7c547fe386c2.png" alt="Operating Systems Basics Certificate" class="cert-img" />
+          <img src="images/Operating_Systems_Basics_certificate_ktrefuerzo2584ant-student-fatima-edu-ph_80baf4ed-a7a0-449f-b48b-7c547fe386c2.png" alt="Operating Systems Basics Certificate" class="zoom-img" />
         </div>
         <div class="card">
           <h3>Computer Hardware Basics</h3>
           <div class="cert-meta">Issued 06 Sep 2025 • Cisco NetAcad</div>
-          <img src="images/Computer_Hardware_Basics_certificate_ktrefuerzo2584ant-student-fatima-edu-ph_d95d9c59-0e25-4ce0-9f70-5c58a3becb0d.png" alt="Computer Hardware Basics Certificate" class="cert-img" />
+          <img src="images/Computer_Hardware_Basics_certificate_ktrefuerzo2584ant-student-fatima-edu-ph_d95d9c59-0e25-4ce0-9f70-5c58a3becb0d.png" alt="Computer Hardware Basics Certificate" class="zoom-img" />
         </div>
         <div class="card">
           <h3>Using Computer and Mobile Devices</h3>
           <div class="cert-meta">Issued 05 Sep 2025 • Cisco NetAcad</div>
-          <img src="images/Using_Computer_and_Mobile_Devices_certificate_ktrefuerzo2584ant-student-fatima-edu-ph_6eaad53b-4834-4477-a556-711d413521c1.png" alt="Using Computer and Mobile Devices Certificate" class="cert-img" />
+          <img src="images/Using_Computer_and_Mobile_Devices_certificate_ktrefuerzo2584ant-student-fatima-edu-ph_6eaad53b-4834-4477-a556-711d413521c1.png" alt="Using Computer and Mobile Devices Certificate" class="zoom-img" />
         </div>
       </div>
     </div>
@@ -231,7 +211,7 @@
 
   <!-- Fullscreen Lightbox -->
   <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
-    <img id="lightbox-img" src="" alt="Enlarged Certificate" />
+    <img id="lightbox-img" src="" alt="Enlarged Preview" />
   </div>
 
   <!-- Taskbar -->
@@ -239,7 +219,7 @@
     <div class="taskbar-left">
       <div class="start-pill"><span class="dot"></span><span>KeziahOS</span></div>
       <button type="button" class="task-tab active-tab" data-win="about" id="tab-about">About_Me.txt</button>
-      <button type="button" class="task-tab" data-win="resume" id="tab-resume">Resume.pdf</button>
+      <button type="button" class="task-tab" data-win="resume" id="tab-resume">Resume.png</button>
       <button type="button" class="task-tab" data-win="certs" id="tab-certs">Certifications</button>
       <button type="button" class="task-tab" data-win="skills" id="tab-skills">Skills.exe</button>
     </div>
@@ -259,7 +239,7 @@
     }
     document.querySelectorAll('[data-win]').forEach(b => b.addEventListener('click', () => showWindow(b.dataset.win)));
     document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => hideWindow(b.dataset.close)));
-    document.querySelectorAll('.cert-img').forEach(img => {
+    document.querySelectorAll('.zoom-img').forEach(img => {
       img.addEventListener('click', () => {
         document.getElementById('lightbox-img').src = img.src;
         document.getElementById('lightbox').classList.add('open');
